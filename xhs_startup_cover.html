@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 创业小红书封面</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 1080px;
+  height: 1440px;
+  background: linear-gradient(135deg, #1a1a3e 0%, #0d0d1a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 背景光效 */
+.bg-glow {
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(45, 91, 255, 0.3) 0%, transparent 70%);
+  top: -200px;
+  right: -200px;
+  border-radius: 50%;
+}
+
+.bg-glow-2 {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(107, 76, 255, 0.2) 0%, transparent 70%);
+  bottom: -100px;
+  left: -100px;
+  border-radius: 50%;
+}
+
+/* 顶部标题区 */
+.header {
+  text-align: center;
+  padding: 80px 60px 40px;
+  z-index: 10;
+}
+
+.main-title {
+  font-size: 80px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #FFFFFF 0%, #E0E0E0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 40px rgba(255, 149, 0, 0.5);
+  margin-bottom: 20px;
+  letter-spacing: 4px;
+}
+
+.sub-title {
+  font-size: 40px;
+  color: #B0B0B0;
+  font-weight: 500;
+  letter-spacing: 8px;
+}
+
+/* 游戏展示区 */
+.game-showcase {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  padding: 40px;
+}
+
+.game-frame {
+  width: 700px;
+  height: 500px;
+  background: linear-gradient(135deg, #0F3460 0%, #16213E 100%);
+  border-radius: 20px;
+  border: 4px solid #00FF88;
+  box-shadow: 0 0 60px rgba(0, 255, 136, 0.4), inset 0 0 60px rgba(0, 255, 136, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-preview {
+  text-align: center;
+}
+
+.snake-icon {
+  font-size: 120px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px #00FF88);
+}
+
+.game-text {
+  font-size: 32px;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+/* 工具标识 */
+.tools-bar {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  padding: 20px 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tool-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 30px;
+  background: linear-gradient(135deg, rgba(45, 91, 255, 0.2) 0%, rgba(107, 76, 255, 0.2) 100%);
+  border-radius: 10px;
+  border: 1px solid rgba(45, 91, 255, 0.3);
+}
+
+.tool-icon {
+  font-size: 32px;
+}
+
+.tool-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* 底部装饰 */
+.footer {
+  padding: 60px 40px 40px;
+  text-align: center;
+  z-index: 10;
+}
+
+.time-badge {
+  display: inline-block;
+  padding: 15px 40px;
+  background: linear-gradient(90deg, #FF9500 0%, #FFD700 100%);
+  border-radius: 30px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #000000;
+  box-shadow: 0 10px 30px rgba(255, 149, 0, 0.4);
+  margin-bottom: 20px;
+}
+
+.money-icon {
+  font-size: 60px;
+  margin: 20px 0;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+/* 装饰线条 */
+.decor-line {
+  position: absolute;
+  bottom: 100px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #2D5BFF 20%, #6B4CFF 50%, #2D5BFF 80%, transparent 100%);
+  opacity: 0.5;
+}
+
+/* 角落装饰 */
+.corner-decor {
+  position: absolute;
+  font-size: 80px;
+  opacity: 0.6;
+  filter: drop-shadow(0 0 20px currentColor);
+}
+
+.corner-top-right {
+  top: 60px;
+  right: 60px;
+  color: #FFD700;
+}
+
+.corner-bottom-left {
+  bottom: 180px;
+  left: 60px;
+  color: #00FF88;
+}
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-glow-2"></div>
+
+<div class="corner-decor corner-top-right">💰</div>
+<div class="corner-decor corner-bottom-left">🐍</div>
+
+<div class="header">
+  <h1 class="main-title">AI 创业，3 小时搞定！</h1>
+  <p class="sub-title">OpenClaw 开发实录</p>
+</div>
+
+<div class="game-showcase">
+  <div class="game-frame">
+    <div class="game-preview">
+      <div class="snake-icon">🐍</div>
+      <div class="game-text">贪吃蛇游戏</div>
+      <div style="font-size: 20px; color: #00FF88; margin-top: 10px;">完整可玩 · 在线演示</div>
+    </div>
+  </div>
+  
+  <div class="tools-bar">
+    <div class="tool-badge">
+      <span class="tool-icon">🔧</span>
+      <span class="tool-name">OpenClaw</span>
+    </div>
+    <div class="tool-badge">
+      <span class="tool-icon">🤖</span>
+      <span class="tool-name">agency-agents</span>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="time-badge">⏱️ 从 0 到上线仅 4 小时</div>
+  <div class="money-icon">💎 🚀 💰</div>
+</div>
+
+<div class="decor-line"></div>
+
+</body>
+</html>

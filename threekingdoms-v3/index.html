@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a1a2e">
+    <meta name="description" content="三国战记 v3.0 - 原神风格横版动作游戏">
+    <title>三国战记 v3.0 - Three Kingdoms Battle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #1a1a2e;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            touch-action: none;
+        }
+        #gameContainer {
+            position: relative;
+            border: 2px solid #e94560;
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+            max-width: 100vw;
+            max-height: 100vh;
+        }
+        #gameCanvas {
+            display: block;
+            background: #0f0f23;
+            max-width: 100%;
+            max-height: 100%;
+        }
+        #loadingScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.95);
+            color: #fff;
+            z-index: 100;
+            transition: opacity 0.5s ease;
+        }
+        #loadingScreen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loading-title {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        .loading-bar-container {
+            width: 300px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #e94560;
+        }
+        .loading-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #e94560, #ffd700);
+            transition: width 0.3s ease;
+        }
+        .loading-text {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #aaa;
+        }
+        .loading-hint {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #666;
+            max-width: 80%;
+            text-align: center;
+        }
+        @media (max-width: 800px) {
+            #gameContainer {
+                border-width: 1px;
+            }
+            .loading-title {
+                font-size: 24px;
+            }
+            .loading-bar-container {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div id="loadingScreen">
+            <div class="loading-title">🎮 三国战记 v3.0</div>
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+            <div class="loading-text" id="loadingText">加载中... 0%</div>
+            <div class="loading-hint" id="loadingHint">正在初始化游戏引擎...</div>
+        </div>
+    </div>
+    
+    <!-- 核心模块 -->
+    <script src="core/GameLoop.js"></script>
+    <script src="core/Input.js"></script>
+    
+    <!-- 游戏主文件 -->
+    <script>
+        // 游戏主类
+        function Game() {
+            this.canvas = null;
+            this.ctx = null;
+            this.gameLoop = null;
+            this.input = null;
+            this.isInitialized = false;
+            this.isRunning = false;
+            this.loadingProgress = 0;
+        }
+        
+        Game.prototype = {
+            init: function() {
+                var self = this;
+                console.log('🎮 三国战记 v3.0 开始初始化...');
+                
+                try {
+                    // 获取 Canvas
+                    this.canvas = document.getElementById('gameCanvas');
+                    if (!this.canvas) {
+                        throw new Error('Canvas 元素未找到');
+                    }
+                    this.ctx = this.canvas.getContext('2d');
+                    this.updateLoading(10, 'Canvas 初始化完成');
+                    
+                    // 初始化游戏循环
+                    this.gameLoop = GameLoop.getInstance();
+                    this.updateLoading(30, '游戏循环初始化完成');
+                    
+                    // 初始化输入系统
+                    this.input = Input.getInstance();
+                    this.updateLoading(50, '输入系统初始化完成');
+                    
+                    // 注册回调
+                    this.gameLoop.onUpdate(function(dt) { self.update(dt); });
+                    this.gameLoop.onRender(function() { self.render(); });
+                    this.updateLoading(70, '回调注册完成');
+                    
+                    // 设置输入监听
+                    this.setupInput();
+                    this.updateLoading(90, '输入监听设置完成');
+                    
+                    // 隐藏加载屏幕
+                    setTimeout(function() {
+                        self.hideLoadingScreen();
+                        self.isInitialized = true;
+                        self.isRunning = true;
+                        self.gameLoop.start(60);
+                        console.log('🎉 游戏初始化完成！');
+                    }, 500);
+                    
+                } catch (e) {
+                    console.error('❌ 游戏初始化失败:', e);
+                    this.showError('游戏初始化失败：' + e.message);
+                }
+            },
+            
+            updateLoading: function(progress, text) {
+                this.loadingProgress = progress;
+                var bar = document.getElementById('loadingBar');
+                var textEl = document.getElementById('loadingText');
+                if (bar) bar.style.width = progress + '%';
+                if (textEl) textEl.textContent = '加载中... ' + progress + '%';
+                console.log('✅', text);
+            },
+            
+            hideLoadingScreen: function() {
+                var el = document.getElementById('loadingScreen');
+                if (el) el.classList.add('hidden');
+            },
+            
+            showError: function(msg) {
+                var div = document.createElement('div');
+                div.style.cssText = 'position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(231,76,60,0.9);color:white;padding:20px;border-radius:8px;text-align:center;z-index:200;';
+                div.innerHTML = '<h2>❌ 错误</h2><p>' + msg + '</p><p style="font-size:14px;margin-top:10px;">请刷新页面重试</p>';
+                document.getElementById('gameContainer').appendChild(div);
+            },
+            
+            setupInput: function() {
+                var self = this;
+                this.input.on('keydown', function(e) {
+                    if (e.keyCode === 32 && !self.isRunning) { // Space
+                        self.startGame();
+                    }
+                });
+            },
+            
+            update: function(dt) {
+                if (!this.isRunning) return;
+                
+                // 更新输入状态
+                this.input.update();
+                
+                // 获取统一输入
+                var input = this.input.getAllInput();
+                
+                // 测试：根据输入移动（临时测试代码）
+                console.log('输入状态:', input);
+            },
+            
+            render: function() {
+                if (!this.ctx) return;
+                
+                // 清空画布
+                this.ctx.fillStyle = '#0f0f23';
+                this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+                
+                // 绘制测试文字
+                this.ctx.fillStyle = '#fff';
+                this.ctx.font = '24px Arial';
+                this.ctx.textAlign = 'center';
+                this.ctx.fillText('🎮 三国战记 v3.0', this.canvas.width/2, this.canvas.height/2 - 50);
+                
+                this.ctx.fillStyle = '#ffd700';
+                this.ctx.font = '18px Arial';
+                this.ctx.fillText('按空格键开始', this.canvas.width/2, this.canvas.height/2);
+                
+                // 显示 FPS
+                this.ctx.fillStyle = '#fff';
+                this.ctx.font = '12px Arial';
+                this.ctx.textAlign = 'left';
+                this.ctx.fillText('FPS: ' + (this.gameLoop ? this.gameLoop.getFPS() : 0), 10, 20);
+            },
+            
+            startGame: function() {
+                console.log('🎮 游戏开始！');
+                this.isRunning = true;
+            }
+        };
+        
+        // 自动初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📄 DOM 加载完成');
+            window.game = new Game();
+            setTimeout(function() {
+                window.game.init();
+            }, 100);
+        });
+    </script>
+</body>
+</html>

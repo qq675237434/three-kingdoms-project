@@ -1,0 +1,382 @@
+{
+  "version": "3.0",
+  "gameName": "三国战记",
+  "resourceVersion": "1.0.0",
+  "generatedDate": "2026-03-26",
+  
+  "settings": {
+    "defaultFormat": "png",
+    "transparentBackground": true,
+    "qualityLevel": "high",
+    "styleGuide": "中国风 + 原神风格"
+  },
+  
+  "characters": {
+    "guanyu": {
+      "file": "characters/guanyu.png",
+      "size": {
+        "width": 512,
+        "height": 768
+      },
+      "description": "关羽立绘 - 红色战袍 + 青龙偃月刀",
+      "effects": ["青龙光晕"],
+      "loadPriority": "high",
+      "preload": true
+    },
+    "zhangfei": {
+      "file": "characters/zhangfei.png",
+      "size": {
+        "width": 512,
+        "height": 768
+      },
+      "description": "张飞立绘 - 黑色重甲 + 蛇矛",
+      "effects": ["火焰环绕"],
+      "loadPriority": "high",
+      "preload": true
+    },
+    "zhaoyun": {
+      "file": "characters/zhaoyun.png",
+      "size": {
+        "width": 512,
+        "height": 768
+      },
+      "description": "赵云立绘 - 白银铠甲 + 长枪",
+      "effects": ["雷电缠绕"],
+      "loadPriority": "high",
+      "preload": true
+    }
+  },
+  
+  "backgrounds": {
+    "zhuojun": {
+      "file": "backgrounds/zhuojun.png",
+      "size": {
+        "width": 800,
+        "height": 600
+      },
+      "description": "涿郡战场 - 古代战场 + 城楼背景",
+      "effects": ["尘土效果"],
+      "usage": ["level_select", "battle_scene"],
+      "loadPriority": "medium",
+      "preload": false
+    },
+    "hulaoguan": {
+      "file": "backgrounds/hulaoguan.png",
+      "size": {
+        "width": 800,
+        "height": 600
+      },
+      "description": "虎牢关 - 关隘城楼 + 军旗飘扬",
+      "effects": ["天空效果"],
+      "usage": ["level_select", "battle_scene"],
+      "loadPriority": "medium",
+      "preload": false
+    },
+    "chibi": {
+      "file": "backgrounds/chibi.png",
+      "size": {
+        "width": 800,
+        "height": 600
+      },
+      "description": "赤壁战场 - 火攻场景 + 战船背景",
+      "effects": ["火焰粒子"],
+      "usage": ["level_select", "battle_scene"],
+      "loadPriority": "medium",
+      "preload": false
+    }
+  },
+  
+  "ui": {
+    "buttons": {
+      "start": {
+        "file": "ui/button_start.png",
+        "size": {
+          "width": 300,
+          "height": 100
+        },
+        "description": "开始按钮 - 金色渐变",
+        "usage": ["main_menu", "start_game"]
+      },
+      "skill": {
+        "file": "ui/button_skill.png",
+        "size": {
+          "width": 100,
+          "height": 100
+        },
+        "description": "技能按钮 - 圆形渐变",
+        "usage": ["battle_ui", "skill_menu"]
+      },
+      "item": {
+        "file": "ui/button_item.png",
+        "size": {
+          "width": 100,
+          "height": 100
+        },
+        "description": "道具按钮 - 方形渐变",
+        "usage": ["battle_ui", "item_menu"]
+      }
+    },
+    "icons": {
+      "attack": {
+        "file": "ui/icon_attack.png",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "description": "攻击图标 - 剑形",
+        "usage": ["battle_ui", "skill_bar"]
+      },
+      "skill": {
+        "file": "ui/icon_skill.png",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "description": "技能图标 - 魔法",
+        "usage": ["battle_ui", "skill_bar"]
+      },
+      "item": {
+        "file": "ui/icon_item.png",
+        "size": {
+          "width": 64,
+          "height": 64
+        },
+        "description": "道具图标 - 药水瓶",
+        "usage": ["battle_ui", "item_bar"]
+      }
+    },
+    "frames": {
+      "character": {
+        "file": "ui/frame_character.png",
+        "size": {
+          "width": 200,
+          "height": 300
+        },
+        "description": "角色卡边框 - 金色花纹",
+        "usage": ["character_select", "character_card"]
+      },
+      "health": {
+        "file": "ui/frame_health.png",
+        "size": {
+          "width": 300,
+          "height": 50
+        },
+        "description": "血条边框 - 金属质感",
+        "usage": ["battle_ui", "health_bar"]
+      },
+      "interface": {
+        "file": "ui/frame_interface.png",
+        "size": {
+          "width": 800,
+          "height": 600
+        },
+        "description": "界面边框 - 中国风花纹",
+        "usage": ["main_menu", "settings", "dialog"]
+      }
+    }
+  },
+  
+  "effects": {
+    "blade": {
+      "cyan": {
+        "file": "effects/blade_cyan.png",
+        "size": {
+          "width": 512,
+          "height": 512
+        },
+        "description": "刀光特效 - 青色",
+        "animation": {
+          "type": "fade",
+          "duration": 300,
+          "loop": false
+        },
+        "usage": ["attack_animation"]
+      },
+      "white": {
+        "file": "effects/blade_white.png",
+        "size": {
+          "width": 512,
+          "height": 512
+        },
+        "description": "刀光特效 - 白色",
+        "animation": {
+          "type": "fade",
+          "duration": 300,
+          "loop": false
+        },
+        "usage": ["attack_animation"]
+      },
+      "red": {
+        "file": "effects/blade_red.png",
+        "size": {
+          "width": 512,
+          "height": 512
+        },
+        "description": "刀光特效 - 红色",
+        "animation": {
+          "type": "fade",
+          "duration": 300,
+          "loop": false
+        },
+        "usage": ["attack_animation", "critical_hit"]
+      }
+    },
+    "hit": {
+      "spark": {
+        "file": "effects/hit_spark.png",
+        "size": {
+          "width": 256,
+          "height": 256
+        },
+        "description": "火花粒子",
+        "animation": {
+          "type": "particle",
+          "duration": 500,
+          "loop": false
+        },
+        "usage": ["hit_feedback"]
+      },
+      "shockwave": {
+        "file": "effects/hit_shockwave.png",
+        "size": {
+          "width": 256,
+          "height": 256
+        },
+        "description": "冲击波",
+        "animation": {
+          "type": "expand",
+          "duration": 400,
+          "loop": false
+        },
+        "usage": ["heavy_hit", "skill_hit"]
+      },
+      "number": {
+        "file": "effects/hit_number.png",
+        "size": {
+          "width": 128,
+          "height": 128
+        },
+        "description": "伤害数字",
+        "animation": {
+          "type": "float_up",
+          "duration": 1000,
+          "loop": false
+        },
+        "usage": ["damage_display"]
+      }
+    },
+    "skill": {
+      "dragon": {
+        "file": "effects/skill_dragon.png",
+        "size": {
+          "width": 512,
+          "height": 512
+        },
+        "description": "龙形刀光",
+        "animation": {
+          "type": "sequence",
+          "duration": 800,
+          "loop": false
+        },
+        "usage": ["ultimate_skill", "guanYu_skill"]
+      },
+      "fire": {
+        "file": "effects/skill_fire.png",
+        "size": {
+          "width": 512,
+          "height": 512
+        },
+        "description": "火焰爆炸",
+        "animation": {
+          "type": "explode",
+          "duration": 600,
+          "loop": false
+        },
+        "usage": ["ultimate_skill", "zhangFei_skill"]
+      },
+      "lightning": {
+        "file": "effects/skill_lightning.png",
+        "size": {
+          "width": 512,
+          "height": 512
+        },
+        "description": "雷电链",
+        "animation": {
+          "type": "chain",
+          "duration": 700,
+          "loop": false
+        },
+        "usage": ["ultimate_skill", "zhaoYun_skill"]
+      }
+    }
+  },
+  
+  "loadingOrder": {
+    "critical": [
+      "ui/buttons/start",
+      "ui/buttons/skill",
+      "ui/buttons/item",
+      "ui/icons/attack",
+      "ui/icons/skill",
+      "ui/icons/item"
+    ],
+    "high": [
+      "characters/guanyu",
+      "characters/zhangfei",
+      "characters/zhaoyun",
+      "ui/frames/character",
+      "ui/frames/health"
+    ],
+    "medium": [
+      "backgrounds/zhuojun",
+      "backgrounds/hulaoguan",
+      "backgrounds/chibi",
+      "ui/frames/interface"
+    ],
+    "low": [
+      "effects/blade/cyan",
+      "effects/blade/white",
+      "effects/blade/red",
+      "effects/hit/spark",
+      "effects/hit/shockwave",
+      "effects/hit/number",
+      "effects/skill/dragon",
+      "effects/skill/fire",
+      "effects/skill/lightning"
+    ]
+  },
+  
+  "assetBundles": {
+    "mainMenu": [
+      "ui/buttons/start",
+      "ui/frames/interface",
+      "characters/guanyu",
+      "characters/zhangfei",
+      "characters/zhaoyun"
+    ],
+    "battle": [
+      "ui/buttons/skill",
+      "ui/buttons/item",
+      "ui/icons/attack",
+      "ui/icons/skill",
+      "ui/icons/item",
+      "ui/frames/health",
+      "effects/blade/cyan",
+      "effects/blade/white",
+      "effects/blade/red",
+      "effects/hit/spark",
+      "effects/hit/shockwave",
+      "effects/hit/number"
+    ],
+    "skills": [
+      "effects/skill/dragon",
+      "effects/skill/fire",
+      "effects/skill/lightning"
+    ],
+    "levels": [
+      "backgrounds/zhuojun",
+      "backgrounds/hulaoguan",
+      "backgrounds/chibi"
+    ]
+  }
+}
